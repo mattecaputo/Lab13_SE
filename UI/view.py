@@ -7,7 +7,7 @@ class View:
         self._page = page
         self._page.title = "Interazioni tra geni"
         self._page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
-        self._page.theme_mode = ft.ThemeMode.LIGHT
+        self._page.theme_mode = ft.ThemeMode.DARK
         self._alert = AlertManager(page)
         self._controller = None
         self._lst_result = None

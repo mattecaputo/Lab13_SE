@@ -51,3 +51,37 @@ class Model:
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
         # TODO
+
+        #Cammino massimo quindi > e si inizializza a 0 il costo iniziale su cui si ricorrà
+
+        self._best_path = [gene_sorgente]
+        self._best_cost = 0
+
+        if self._grafo is None or gene_sorgente not in self._grafo:
+            return self._best_path, self._best_cost
+
+        parziale = [gene_sorgente]
+        self._ricorsione(parziale,0.0,soglia)
+
+        return self._best_path, self._best_cost
+
+
+    def _ricorsione(self, parziale,costo_corrente,soglia):
+
+        if costo_corrente > self._best_cost:
+            self._best_cost = costo_corrente
+            self._best_path = list(parziale)
+
+        last = parziale[-1]
+        for vicino in self._grafo.neighbors(last):
+            peso = self._grafo[last][vicino]["correlazione"]
+
+            if peso > soglia and vicino not in parziale:
+
+                    parziale.append(vicino)
+                    self._ricorsione(parziale,costo_corrente + peso,soglia)
+                    parziale.pop()
+
+
+
+
